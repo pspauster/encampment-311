@@ -13,6 +13,7 @@ map <- filtered %>% st_as_sf(coords = c("longitude", "latitude"), crs=4326) %>%
   st_transform(4326) %>%  
   leaflet() %>% 
   addProviderTiles(providers$CartoDB.Positron) %>% 
-  addCircleMarkers(radius = 2)
+  addCircleMarkers(radius = 2,
+                   label = ~as.character(created_date))
 
 mapshot(map, "last1000_encampment_calls.html")
