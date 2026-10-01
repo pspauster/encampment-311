@@ -12,7 +12,7 @@ filtered <- recent_calls %>%
 map <- filtered %>% st_as_sf(coords = c("longitude", "latitude"), crs=4326) %>% 
   st_transform(4326) %>%  
   leaflet() %>% 
-  addProviderTiles(providers$CartoDB.Positron) %>% 
+  addProviderTiles(providers$Esri.WorldGrayCanvas) %>% 
   addCircleMarkers(radius = 2,
                    label = ~as.character(created_date))
 
